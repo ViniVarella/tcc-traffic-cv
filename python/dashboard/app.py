@@ -37,7 +37,7 @@ from simulation.visual_observer import build_unity_observer
 from sumo.emergency import EmergencySettings
 from vision.visual_debug import VisualDebugger
 
-SCENARIOS = ("calibrated", "calibrated_ped", "original")
+SCENARIOS = ("calibrated_ped", "calibrated", "original")
 # Controladores oferecidos no painel (nomes do código). O atual é o TraffIQ
 # v6.0, o modelo global (id "global": um DQN para qualquer cruzamento, treinado
 # só em cruzamentos sintéticos, com seleção livre de fase); a v5.0 decide com o
@@ -86,7 +86,7 @@ VERSION_LABELS = {"global": "TraffIQ (IA Global, v6.0)", "v2": "TraffIQ (IA, v5.
 class StartRequest(BaseModel):
     """Corpo de ``POST /api/start``: cenário, versão, fonte da prioridade e seed do episódio."""
 
-    scenario: str = "calibrated"
+    scenario: str = "calibrated_ped"
     version: str = "global"
     preemption: str = "v2i"
     seed: int = 201
